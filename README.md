@@ -17,6 +17,8 @@ Run `npm test` for a production build, guide and geometry checks, generated page
 
 ## Release
 
-Publish only `dist/` at the root of govindvyas.com. Keep source archives, test logs and audit evidence private. The deploy target must support directory indexes and real 404s. Preserve the previous build for rollback. The included _headers and _redirects files require a compatible host. On other platforms apply the equivalent settings there. Configure www DNS and TLS before checking its permanent redirect. Review the report-only content policy and HTTPS coverage before enabling enforcement or HSTS.
+Publish only `dist/` at the root of govindvyas.com. Keep source archives, test logs and audit evidence private. The deploy target must support directory indexes and real 404s. Preserve the previous build for rollback. The included `_headers` file requires a compatible host. Review the report-only content policy and HTTPS coverage before enabling enforcement or HSTS.
+
+Cloudflare Workers requires path-only sources in `_redirects`. Configure the [www redirect in Cloudflare Rules](https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-www-to-root/) after confirming proxied DNS and TLS for www. Match only the hostname `www.govindvyas.com` and use the dynamic target `concat("https://govindvyas.com", http.request.uri.path)` with status 301 and query preservation enabled. Verify that both HTTP and HTTPS requests to www retain paths and queries and the apex does not redirect to itself.
 
 Check /robots.txt, /sitemap.xml, /llms.txt, both share images and all canonical pages on the deployed domain. Validate the generated structured data, confirm Search Console ownership and submit the sitemap. Review rights to the guide, employer material, logos, artwork and screenshots before publication. Confirm current employment and availability separately before making any present-tense claim.

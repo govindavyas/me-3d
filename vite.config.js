@@ -21,6 +21,15 @@ const documents = {
     for (const file of readdirSync('public', {recursive:true, withFileTypes:true})) {
       if (!file.isFile()) continue;
       const fileName = path.relative('public', path.join(file.parentPath,file.name)).split(path.sep).join('/');
+      if (fileName === '_redirects') {
+        const lines = readFileSync('public/_redirects', 'utf8').split(/\r?\n/);
+        lines.forEach((line, index) => {
+          const rule = line.trim();
+          if (rule && !rule.startsWith('#') && !/^\/(?!\/)/.test(rule)) {
+            this.error(`public/_redirects line ${index + 1} must start with a relative path. Use Cloudflare Rules for hostname redirects.`);
+          }
+        });
+      }
       if (!unused.has(fileName)) this.emitFile({type:'asset',fileName,source:readFileSync('public/' + fileName)});
     }
     for (const [path, source] of pages()) {
