@@ -1,5 +1,35 @@
-node_modules
-dist
-Helper Assets/
-govindvyas.com-audit/
+# Dependencies and Vite build output
+node_modules/
+/dist/
+/.vite/
+/.vite-temp/
+
+# Local source artwork and audit exports
+# Keep public/ (including thumbnails) in version control.
+/Helper Assets/
+/govindvyas.com-audit/
+
+# Local configuration and deployment state
+.env
+.env.*
+!.env.example
+!.env.*.example
+/.dev.vars
+/.dev.vars.*
+!/.dev.vars.example
+/.wrangler/
+
+# Logs and test output
 *.log
+/coverage/
+/test-results/
+/playwright-report/
+/screenshots/
+
+# Editor and operating system files
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
