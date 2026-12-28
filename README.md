@@ -17,6 +17,14 @@ Run `npm test` for a production build, guide and geometry checks, generated page
 
 ## Release
 
+### Gemini guide on Cloudflare Workers
+
+The repository's `wrangler.jsonc` configures `me-3d` to serve the built site and the same-origin `/api/guide` endpoint. For Workers Builds, use `npm run build` and `npx wrangler deploy`. Deploy from the repository root so Wrangler includes the Worker alongside the assets.
+
+In Cloudflare, open **Workers & Pages → me-3d → Settings → Variables and Secrets**. Add a **Secret** named `GEMINI_API_KEY` using a [Gemini API key from Google AI Studio](https://aistudio.google.com/apikey). Save and deploy. For local testing, put `GEMINI_API_KEY=your-key` in the ignored root `.dev.vars` file and run `npm run build` followed by `npx wrangler dev`. Vite preview serves the static site, so use Wrangler to test the Gemini endpoint.
+
+In the guide, enable **Gemini conversation** and optionally **Voice**. The guide sends the current question and the last three exchanges to Gemini. The existing browser voice reads replies and animates the guide. The Worker defaults to Gemini 3.5 Flash-Lite and accepts a `GEMINI_MODEL` variable to override it. The built-in guide remains available if the key is missing, a request times out or the rate limit is reached.
+
 Publish only `dist/` at the root of govindvyas.com. Keep source archives, test logs and audit evidence private. The deploy target must support directory indexes and real 404s. Preserve the previous build for rollback. The included `_headers` file requires a compatible host. Review the report-only content policy and HTTPS coverage before enabling enforcement or HSTS.
 
 Cloudflare Workers requires path-only sources in `_redirects`. Configure the [www redirect in Cloudflare Rules](https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-www-to-root/) after confirming proxied DNS and TLS for www. Match only the hostname `www.govindvyas.com` and use the dynamic target `concat("https://govindvyas.com", http.request.uri.path)` with status 301 and query preservation enabled. Verify that both HTTP and HTTPS requests to www retain paths and queries and the apex does not redirect to itself.

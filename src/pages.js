@@ -28,6 +28,9 @@ const template = (path,title,desc,body,type,art='/og.jpg') => {
   h2{margin:1.6em 0 .4em}h4{font-size:1.2em;margin-bottom:.2em}p{margin:.6em 0 1em}
   img{width:100%;height:auto;display:block;border-radius:8px}article,footer{border-top:1px solid #815137;margin:2em 0}
   footer{padding-top:1em}footer a{display:inline-block;margin-right:1em}
+  .action{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;margin:12px 0;border:1px solid #b28350;border-radius:5px;background:#332219;color:#fff4e4;font-weight:650;text-decoration:none}
+  .action:hover{background:#ffc45b;color:#17100c}
+  .action:focus-visible{outline:2px solid #ffc45b;outline-offset:4px}
   @media print{body{background:white;color:black;font-size:11pt;padding:0}nav,img{display:none}a{color:inherit}article{break-inside:avoid}h1{font-size:24pt}}
   </style></head><body>
   <nav><a href="/">Govind Vyas</a><a href="/#work">Castle</a><a href="/work/">Projects</a><a href="/career/">Résumé</a></nav>
@@ -47,7 +50,7 @@ export function pages() {
     <p>${esc(p.line)}</p><p><strong>Govind’s role</strong> · ${esc(p.role)}</p>
     ${p.link ? `<p><a href="${p.link}">${esc(p.linkLabel)}${p.id==='bizverse' ? ' · Bizverse - Empire Builder' : ''}</a></p>` : ''}
     <img src="/thumbs/${art.split('/').pop()}" data-original="${art}" alt="${esc(p.title)} ${p.screenshot?'homepage screenshot':'project illustration'}" width="762" height="${p.id==='blog'?476:508}">
-    <a href="${art}">Open full-resolution image</a>
+    <a class="action" href="${art}">View full-resolution image</a>
     <script type="module">
       const display = document.querySelector('[data-original]');
       const full = new Image();
@@ -58,7 +61,7 @@ export function pages() {
     <h2>What did the project involve?</h2><p>${esc(p.more)}</p>
     ${p.features?'<h2>Features</h2>'+list(p.features):''}
     ${p.highlights?'<h2>Implementation</h2>'+list(p.highlights):''}
-    <h2>Technology</h2><p>${p.stack.map(esc).join(' · ')}</p><a href="/work/">All nine projects</a>`;
+    <h2>Technology</h2><p>${p.stack.map(esc).join(' · ')}</p><a class="action" href="/work/">All projects</a>`;
     out.set(href(p),template(href(p),p.title,p.line+' Govind Vyas · '+p.role+'.',body,'Article',art));
   }
   const urls = ['/',...out.keys()];

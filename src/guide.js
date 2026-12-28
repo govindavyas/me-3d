@@ -13,6 +13,18 @@ export function createGuide({ go, openWork, startForm, setTheme, avatar }) {
   const box = $('#guide-box'), btn = $('#blob-btn'), log = $('#guide-log'), next = $('#guide-next'), mic = $('#mic'), input = $('#guide-in'), voice = $('#voice');
   const brain = createBrain(), small = () => innerWidth < 761, root = document.documentElement;
   let idle, travel;
+  const ai = $('#guide-ai');
+  let history = [], pending;
+  function cancelReply() {
+    pending?.abort();
+    pending = null;
+    log.removeAttribute('aria-busy');
+    log.querySelector('[data-thinking]')?.remove();
+  }
+  ai.addEventListener('change', () => {
+    cancelReply();
+    history = [];
+  });
 
   function speak(line) {
     window.speechSynthesis?.cancel();
@@ -68,11 +80,43 @@ export function createGuide({ go, openWork, startForm, setTheme, avatar }) {
     clearTimeout(idle);
     idle = setTimeout(() => !box.hidden && !document.hidden && say('guide', IDLE.text), 90000);
   }
-  function ask(q) {
-    if (!q.trim()) return;
+  async function ask(q) {
+    q = q.trim().slice(0, 300);
+    if (!q) return;
+    cancelReply();
     clearTimeout(travel);
-    say('me', q.trim());
-    show(brain.reply(q));
+    clearTimeout(idle);
+    say('me', q);
+    const local = brain.reply(q);
+    if (!ai.checked || local.auto || local.touring || local.id === 'tour-end') {
+      show(local);
+      return;
+    }
+    const controller = new AbortController();
+    pending = controller;
+    log.setAttribute('aria-busy', 'true');
+    say('guide', 'Thinking…');
+    log.lastElementChild.dataset.thinking = '';
+    const turns = [...history, { role: 'user', text: q }];
+    let answer = local;
+    let unavailable = false;
+    try {
+      const response = await fetch('/api/guide', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]),
+        body: JSON.stringify(turns),
+      });
+      if (!response.ok) throw new Error('Gemini unavailable');
+      const { text } = await response.json();
+      if (typeof text !== 'string' || !text.trim()) throw new Error('Empty answer');
+      answer = { ...local, text, actions: local.id === 'lost' ? [] : local.actions, chips: [] };
+    } catch { unavailable = true; }
+    if (pending !== controller) return;
+    cancelReply();
+    if (unavailable) say('guide', 'Gemini is unavailable. Using the built-in guide.');
+    history = [...turns, { role: 'model', text: answer.text.slice(0, 800) }].slice(-6);
+    show(answer);
   }
   function toggle(open, focus = true) {
     box.hidden = !open;
@@ -80,7 +124,7 @@ export function createGuide({ go, openWork, startForm, setTheme, avatar }) {
     if (open) {
       if (!log.children.length) show(brain.hello()); else log.scrollTop = log.scrollHeight;
       if (focus) (matchMedia('(pointer: fine)').matches ? input : $('#guide-close')).focus({ preventScroll: true });
-    } else { window.speechSynthesis?.cancel(); rec?.abort(); avatar.energy = 0; clearTimeout(idle); if (focus) btn.focus({ preventScroll: true }); }
+    } else { cancelReply(); window.speechSynthesis?.cancel(); rec?.abort(); avatar.energy = 0; clearTimeout(idle); if (focus) btn.focus({ preventScroll: true }); }
   }
 
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;

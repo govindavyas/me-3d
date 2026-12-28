@@ -211,6 +211,7 @@
         <div class="chips" id="guide-next"></div>
         <form id="guide-form"><label class="sr" for="guide-in">Ask the guide</label><input id="guide-in" autocomplete="off" enterkeyhint="send" maxlength="300" placeholder="Your question"><button type="submit">Ask</button><button id="mic" type="button" aria-pressed="false">Speak</button></form>
         <p class="note" id="mic-note" hidden>Speech recognition is done by your browser.</p>
+        <p class="note"><label><input type="checkbox" id="guide-ai"> Gemini conversation</label><br>When enabled, recent guide messages are sent to Google to answer follow-up questions.</p>
       </div>
     </div>
     <button id="blob-btn" aria-label="Rengoku, portfolio guide" type="button" aria-expanded="false" aria-controls="guide-box">
@@ -228,9 +229,11 @@
       <p class="more"></p><p class="role"></p>
       <div class="row project-link" hidden>
         <a class="btn" target="_blank" rel="noopener"></a>
-        <a class="link full-screenshot" target="_blank" rel="noopener" hidden>Open 4K screenshot ↗</a>
       </div>
-      <a id="case-link">Open permanent project page</a>
+      <div class="row detail-actions">
+        <a class="btn quiet" id="case-link">Open project page <span aria-hidden="true">→</span></a>
+        <a class="btn quiet full-screenshot" target="_blank" rel="noopener" hidden>View 4K screenshot <span aria-hidden="true">↗</span></a>
+      </div>
       <img class="project-display" alt="" hidden>
       <div class="project-gallery" hidden></div>
       <section class="project-features" hidden><h3>Features</h3><ul></ul></section>
@@ -243,8 +246,11 @@
   <dialog id="career-dialog" aria-labelledby="career-title">
     <div class="wd-text">
       <h2 id="career-title">Experience and education</h2>
-      <!--career--><a href="/career/">Printable résumé</a>
-      <button class="btn quiet" type="button" data-close>Close</button>
+      <!--career-->
+      <div class="row detail-actions">
+        <a class="btn" href="/career/">Printable résumé <span aria-hidden="true">→</span></a>
+        <button class="btn quiet" type="button" data-close>Close</button>
+      </div>
     </div>
   </dialog>
 
