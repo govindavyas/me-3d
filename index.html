@@ -210,7 +210,8 @@
         <div id="guide-log" role="log" aria-label="Conversation" tabindex="0"></div>
         <div class="chips" id="guide-next"></div>
         <form id="guide-form"><label class="sr" for="guide-in">Ask the guide</label><input id="guide-in" autocomplete="off" enterkeyhint="send" maxlength="300" placeholder="Your question"><button type="submit">Ask</button><button id="mic" type="button" aria-pressed="false">Speak</button></form>
-        <p class="note" id="mic-note" hidden>Speech recognition is done by your browser.</p>
+        <p class="note" id="mic-note" role="status"></p>
+        <label class="voice"><input type="checkbox" id="guide-hinglish" checked> Hinglish</label>
         <p class="note"><label><input type="checkbox" id="guide-ai"> Gemini conversation</label><br>When enabled, recent guide messages are sent to Google to answer follow-up questions.</p>
       </div>
     </div>

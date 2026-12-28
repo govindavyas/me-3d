@@ -34,9 +34,13 @@ async function guide(request, env) {
     buffer.set(part.value, length);
     length += part.value.length;
   }
-  let turns;
-  try { turns = JSON.parse(new TextDecoder().decode(buffer.subarray(0, length))); }
+  let payload;
+  try { payload = JSON.parse(new TextDecoder().decode(buffer.subarray(0, length))); }
   catch { return json({ error: 'Invalid conversation' }, 400); }
+  const turns = Array.isArray(payload) ? payload : payload?.turns;
+  const language = payload?.hinglish === true
+    ? 'Reply in natural Hinglish with Hindi words in Devanagari and English technical terms and names in Latin script. Use short conversational sentences for speech.'
+    : 'Reply in clear conversational English.';
   if (!Array.isArray(turns) || !turns.length || turns.length > 7 || turns.length % 2 === 0 ||
       turns.some((turn, i) => turn?.role !== (i % 2 ? 'model' : 'user') ||
         typeof turn.text !== 'string' || !turn.text.trim() || turn.text.length > (i % 2 ? 800 : 300))) {
@@ -49,7 +53,7 @@ async function guide(request, env) {
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
       signal: AbortSignal.timeout(10000),
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: instructions }] },
+        systemInstruction: { parts: [{ text: instructions + '\n' + language }] },
         contents: turns.map(({ role, text }) => ({ role, parts: [{ text }] })),
         generationConfig: { maxOutputTokens: 400 },
       }),

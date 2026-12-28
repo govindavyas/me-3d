@@ -14,6 +14,7 @@ export function createGuide({ go, openWork, startForm, setTheme, avatar }) {
   const brain = createBrain(), small = () => innerWidth < 761, root = document.documentElement;
   let idle, travel;
   const ai = $('#guide-ai');
+  const hinglish = $('#guide-hinglish'), micNote = $('#mic-note');
   let history = [], pending;
   function cancelReply() {
     pending?.abort();
@@ -31,8 +32,10 @@ export function createGuide({ go, openWork, startForm, setTheme, avatar }) {
     if (!voice.checked || !('speechSynthesis' in window)) return;
     const u = new SpeechSynthesisUtterance(line);
     const voices = speechSynthesis.getVoices();
-    u.voice = voices.find((v) => v.lang.replace('_', '-') === 'en-IN') || voices.find((v) => v.lang.startsWith('en')) || null;
-    u.lang = u.voice?.lang || 'en-IN';
+    const lang = hinglish.checked && /[\u0900-\u097f]/.test(line) ? 'hi-IN' : 'en-IN';
+    u.voice = voices.find(v => v.lang.replace('_', '-').toLowerCase() === lang.toLowerCase()) ||
+      voices.find(v => v.lang.startsWith(lang.slice(0, 2))) || null;
+    u.lang = u.voice?.lang || lang;
     u.onstart = () => { avatar.energy = 0.7; };
     u.onend = u.onerror = () => { avatar.energy = 0; };
     speechSynthesis.speak(u);
@@ -105,7 +108,7 @@ export function createGuide({ go, openWork, startForm, setTheme, avatar }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]),
-        body: JSON.stringify(turns),
+        body: JSON.stringify({ turns, hinglish: hinglish.checked }),
       });
       if (!response.ok) throw new Error('Gemini unavailable');
       const { text } = await response.json();
@@ -130,23 +133,42 @@ export function createGuide({ go, openWork, startForm, setTheme, avatar }) {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   let rec = null, listening = false;
   const setMic = (on) => { listening = on; mic.setAttribute('aria-pressed', on); mic.textContent = on ? 'Listening' : 'Speak'; avatar.energy = on ? 1 : 0; avatar.feel(on ? 'wide' : '', 60); };
-  if (SR) {
-    $('#mic-note').hidden = false;
-    rec = new SR(); rec.lang = 'en-IN'; rec.interimResults = true;
-    rec.onresult = (e) => { const r = e.results[e.results.length - 1]; input.value = r[0].transcript; if (r.isFinal) { ask(input.value); input.value = ''; } };
+  if (SR && window.isSecureContext) {
+    micNote.textContent = 'Choose Hinglish for Hindi-first recognition or switch it off for English.';
+    rec = new SR();
+    rec.interimResults = true;
+    rec.onresult = (e) => {
+      const result = e.results[e.results.length - 1];
+      input.value = result[0].transcript;
+      if (result.isFinal) {
+        micNote.textContent = 'Tap Speak to ask another question.';
+        ask(input.value);
+        input.value = '';
+      }
+    };
     rec.onerror = (e) => {
       setMic(false);
-      if (e.error === 'not-allowed') say('guide', 'The mic is blocked. Allow it in your browser, or type your question.');
-      else if (e.error === 'no-speech') say('guide', 'I heard nothing. Please say it again.');
-      else if (e.error !== 'aborted') say('guide', 'Speech recognition is not working. Type your question.');
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') micNote.textContent = 'Allow microphone access in Chrome’s site settings, then try again.';
+      else if (e.error === 'audio-capture') micNote.textContent = 'No microphone is available. Check your Windows input device and microphone privacy settings.';
+      else if (e.error === 'network') micNote.textContent = 'Chrome’s speech service is unreachable. Try again or type your question.';
+      else if (e.error === 'no-speech') micNote.textContent = 'No speech detected. Check your input device and try again.';
+      else if (e.error !== 'aborted') micNote.textContent = 'Speech recognition could not complete. Try switching the language or type your question.';
     };
     rec.onend = () => setMic(false);
     mic.addEventListener('click', () => {
       if (listening) return rec.stop();
       window.speechSynthesis?.cancel();
-      try { rec.start(); setMic(true); } catch { setMic(false); }
+      rec.lang = hinglish.checked ? 'hi-IN' : 'en-IN';
+      micNote.textContent = 'Waiting for the microphone…';
+      try { rec.start(); setMic(true); }
+      catch { setMic(false); micNote.textContent = 'Could not start the microphone. Try again or type your question.'; }
     });
-  } else mic.hidden = true;
+    rec.onstart = () => { micNote.textContent = 'Listening…'; };
+    rec.onspeechend = () => { micNote.textContent = 'Recognizing your question…'; };
+  } else {
+    mic.hidden = true;
+    micNote.textContent = 'For microphone input, open this site in desktop Chrome on HTTPS or localhost.';
+  }
 
   btn.addEventListener('click', () => {
     toggle(box.hidden);
