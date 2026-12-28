@@ -1,0 +1,5 @@
+node_modules
+dist
+Helper Assets/
+govindvyas.com-audit/
+*.log

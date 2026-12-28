@@ -1,0 +1,22 @@
+# Govind Vyas portfolio
+
+The production build contains a Three.js castle, eight Skills cards, nine projects, printable career history, a project directory and a procedural guide. The guide matches questions locally. Spoken replies are opt-in. Browser speech recognition may use the browser vendor’s services.
+
+## Run and test
+
+Use Node 24 with npm and Chrome. Install dependencies with `npm ci`, run `npm run dev` for editing, and use `npm run build` followed by `npm run preview` to check the production build. Set CHROME to the browser executable if it differs from the default Windows installation.
+
+Run `npm test` for a production build, guide and geometry checks, generated pages, navigation, draft destinations, progressive images, rendering and throttled loading. Run `node tests/run.mjs release images` after building to check a subset. Real phone, screen reader, graphics hardware and signed-out link checks remain useful.
+
+## Editing
+
+- Update projects, experience, services and contact channels in `src/content.js`. Review related guide replies in `src/answers.js`. Use verified dates and publishable outcomes.
+- Keep full-resolution artwork in `public/projects` and poses in `public/govind`. Run `npm run thumbnails` after changing them or `public/og.jpg`. The process generates WebP previews and the legacy PNG share image. Use unique filenames across both image folders.
+- The contact form constructs a local draft. WhatsApp and email open only when the visitor selects the relevant link. No booking, transmission or delivery is confirmed by this website.
+- The optional portfolio:action browser events contain only action names and known identifiers. No analytics service is connected.
+
+## Release
+
+Publish only `dist/` at the root of govindvyas.com. Keep source archives, test logs and audit evidence private. The deploy target must support directory indexes and real 404s. Preserve the previous build for rollback. The included _headers and _redirects files require a compatible host. On other platforms apply the equivalent settings there. Configure www DNS and TLS before checking its permanent redirect. Review the report-only content policy and HTTPS coverage before enabling enforcement or HSTS.
+
+Check /robots.txt, /sitemap.xml, /llms.txt, both share images and all canonical pages on the deployed domain. Validate the generated structured data, confirm Search Console ownership and submit the sitemap. Review rights to the guide, employer material, logos, artwork and screenshots before publication. Confirm current employment and availability separately before making any present-tense claim.
