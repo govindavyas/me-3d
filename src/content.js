@@ -6,8 +6,11 @@ export const CONTACT = {
   linkedin: 'https://www.linkedin.com/in/govindavyas/',
 };
 
-export const BIO = 'I build full-stack web applications with Vue.js, Angular, Node.js, Express.js, MySQL and PostgreSQL. My work spans admin dashboards, internal business tools, transaction systems and REST APIs. I also published CHAMPUL and BIZVERSE for Android through ChronoIT.';
-export const STATS = ['2+ years of experience', '9 featured projects', '2 published Android games'];
+export const SITE_URL = 'https://govindvyas.com';
+export const NAME = 'Govind Vyas';
+export const SITE_TITLE = 'Full-stack Software Developer in India | Govind Vyas';
+export const SITE_DESCRIPTION = 'Meet Govind Vyas, a full-stack software developer in India. Explore his web apps, internal tools, dashboards, REST APIs and published Android games.';
+export const BIO = 'Govind Vyas is a full-stack software developer in India. He builds web applications, internal tools, dashboards and REST APIs for business teams with Vue.js, Angular and Node.js, and develops Android games for players.';
 export const EXPERIENCE = [
   { title: 'Software Developer I', company: 'Nebula Films LLP', dates: 'Sep 2025 – Jul 2026',
     items: ['Built the White Panda Creations website and admin panel so non-technical users could manage movies, media, branding, pages and SEO.',

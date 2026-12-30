@@ -10,7 +10,7 @@ Run `npm test` for a production build, guide and geometry checks, generated page
 
 ## Editing
 
-- Update projects, experience, services and contact channels in `src/content.js`. Review related guide replies in `src/answers.js`. Use verified dates and publishable outcomes.
+- Update projects, experience, services and contact channels in `src/content.js`. Full case-study copy is in `src/case-studies.js`, and the shared templates in `src/pages.js` and `src/render.js` generate the metadata, breadcrumbs, footer links, sitemap and `llms.txt`. Set the route’s `lastmod` when its visible content changes. The shared revision date records the December 2026 rewrite. Use a verified publication date before marking a project page up as an Article.
 - Keep full-resolution artwork in `public/projects` and poses in `public/govind`. Run `npm run thumbnails` after changing them or `public/og.jpg`. The process generates WebP previews and the legacy PNG share image. Use unique filenames across both image folders.
 - The contact form constructs a local draft. WhatsApp and email open only when the visitor selects the relevant link. No booking, transmission or delivery is confirmed by this website.
 - The optional portfolio:action browser events contain only action names and known identifiers. No analytics service is connected.
@@ -25,8 +25,14 @@ In Cloudflare, open **Workers & Pages → me-3d → Settings → Variables and S
 
 In the guide, enable **Gemini conversation** and optionally **Voice**. The guide sends the current question and the last three exchanges to Gemini. The existing browser voice reads replies and animates the guide. The Worker defaults to Gemini 3.5 Flash-Lite and accepts a `GEMINI_MODEL` variable to override it. The built-in guide remains available if the key is missing, a request times out or the rate limit is reached.
 
-Publish only `dist/` at the root of govindvyas.com. Keep source archives, test logs and audit evidence private. The deploy target must support directory indexes and real 404s. Preserve the previous build for rollback. The included `_headers` file requires a compatible host. Review the report-only content policy and HTTPS coverage before enabling enforcement or HSTS.
+Publish only `dist/` at the root of govindvyas.com. Keep source archives, test logs and audit evidence private. The deploy target must support directory indexes and real 404s. Preserve the previous build for rollback. The `_headers` file sets HSTS, enforces the structural CSP directives, and keeps the broader resource policy in report-only mode. Verify HTTPS coverage for all active subdomains before releasing the HSTS header.
 
-Cloudflare Workers requires path-only sources in `_redirects`. Configure the [www redirect in Cloudflare Rules](https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-www-to-root/) after confirming proxied DNS and TLS for www. Match only the hostname `www.govindvyas.com` and use the dynamic target `concat("https://govindvyas.com", http.request.uri.path)` with status 301 and query preservation enabled. Verify that both HTTP and HTTPS requests to www retain paths and queries and the apex does not redirect to itself.
+The Worker runs before static assets and redirects both protocols on `www.govindvyas.com` and HTTP on `govindvyas.com` to the HTTPS apex with status 301. It passes canonical requests to Cloudflare’s static asset binding. Cloudflare needs proxied DNS and TLS coverage on `www` for HTTPS requests to reach the redirect. For a zone-level redirect, use this filter in [Cloudflare Single Redirects](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/create-dashboard/):
+
+```text
+(http.host eq "www.govindvyas.com") or (http.host eq "govindvyas.com" and not ssl)
+```
+
+Set the dynamic target to `concat("https://govindvyas.com", http.request.uri.path)`, status 301, and enable query preservation. Verify both host variants and both protocols with a deep path and query. Check the canonical homepage and résumé TTFB and the `CF-Cache-Status` of static assets after publishing. Fingerprinted Vite assets can stay in browser cache for one year, and stable public image URLs revalidate after one day.
 
 Check /robots.txt, /sitemap.xml, /llms.txt, both share images and all canonical pages on the deployed domain. Validate the generated structured data, confirm Search Console ownership and submit the sitemap. Review rights to the guide, employer material, logos, artwork and screenshots before publication. Confirm current employment and availability separately before making any present-tense claim.

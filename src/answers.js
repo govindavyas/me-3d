@@ -63,7 +63,7 @@ export const TOPICS = [
 ];
 
 export const FACTS = [
-  { id: 'about', words: 'govind vyas about bio introduction background', ask: ['who is govind', 'who is govind vyas', 'tell me about yourself'], text: `Govind Vyas is a software developer based in India. ${BIO.replace(/^I build/, 'He builds').replace('My work', 'His work').replace('I also', 'He also')}`, actions: [about, work], chips: ['Where has Govind worked?', 'Show me the work'] },
+  { id: 'about', words: 'govind vyas about bio introduction background', ask: ['who is govind', 'who is govind vyas', 'tell me about yourself'], text: BIO, actions: [about, work], chips: ['Where has Govind worked?', 'Show me the work'] },
   { id: 'experience', aspect: true, words: 'experience jobs employer firstcry nebula career worked', ask: ['where has govind worked', 'how many years of experience', 'work experience'], text: `Govind has over two years of combined experience. ${EXPERIENCE.map((e) => `${e.title} at ${e.company}, ${e.dates}.`).join(' ')}`, actions: [about, work] },
   { id: 'education', aspect: true, words: 'education studied degree college btech qualification sunbeam', ask: ['where did govind study', 'what is your education'], text: EDUCATION.join('. ') + '.', actions: [about] },
   { id: 'recognition', aspect: true, words: 'award achievement hackathon prize recognition', ask: ['what awards has govind received', 'what are your achievements'], text: AWARDS.join('. ') + '.', actions: [about] },

@@ -1,4 +1,4 @@
-import { BIO, PROJECTS, EXPERIENCE, EDUCATION, AWARDS, SERVICES, CONTACT } from '../src/content.js';
+import { BIO, PROJECTS, EXPERIENCE, EDUCATION, AWARDS, SERVICES, CONTACT, SITE_URL } from '../src/content.js';
 
 const facts = JSON.stringify({
   name: 'Govind Vyas', BIO, PROJECTS, EXPERIENCE, EDUCATION, AWARDS,
@@ -70,7 +70,11 @@ async function guide(request, env) {
 
 export default {
   fetch(request, env) {
-    if (new URL(request.url).pathname === '/api/guide') return guide(request, env);
+    const url = new URL(request.url);
+    if (url.hostname === 'www.govindvyas.com' || (url.hostname === 'govindvyas.com' && url.protocol === 'http:')) {
+      return Response.redirect(SITE_URL + url.pathname + url.search, 301);
+    }
+    if (url.pathname === '/api/guide') return guide(request, env);
     return env.ASSETS.fetch(request);
   },
 };

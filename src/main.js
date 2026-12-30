@@ -2,7 +2,7 @@ import { observeImages, showImage, startImages } from './images.js';
 import '@fontsource/dela-gothic-one/latin-400.css';
 
 import Lenis from 'lenis';
-import { aisleStart, ORDER, createJourney, workIndex } from './journey.js';
+import { aisleStart, ORDER, workIndex } from './rooms.js';
 import { createRengoku } from './rengoku.js';
 import { createGuide } from './guide.js';
 import { CONTACT, GOALS, PROJECTS, projectDisplay } from './content.js';
@@ -31,19 +31,26 @@ const initial = resolveRoom();
 const careerHash = () => ['#education','#experience','#achievements'].includes(location.hash);
 const lite = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const loaded = (part) => root.style.setProperty('--load', part); // the ring; vite.config.js fills it up to 0.8
-
-clearTimeout(window.startDeadline);
-document.querySelector('#skip-loading')?.remove();
-loaded(0.8);
-
-await Promise.race([Promise.all([document.fonts.load('80px "Dela Gothic One"', 'Govind'), document.fonts.load('18px "Anek Latin Variable"')]), wait(650)]);
-loaded(0.92);
-await wait(50); // let the ring paint before building the castle blocks the page
+const loaded = (part) => root.style.setProperty('--load', part);
 
 // Without WebGL, or with reduced motion, the site is a normal page with a still castle on top.
 let journey = null;
-try { if (!still) journey = createJourney($('#stage'), { lite, theme: root.dataset.theme || 'dark' }); } catch (e) { console.warn('3D view is off:', e.message); $('#stage').remove(); }
+if (!still) {
+  try {
+    const fonts = Promise.all([document.fonts.load('80px "Dela Gothic One"', 'Govind'), document.fonts.load('18px "Anek Latin Variable"')]);
+    await window.castleDownload;
+    if (!window.portfolioFallback) {
+      const [{ createJourney }] = await Promise.all([import('./journey.js'), Promise.race([fonts, wait(650)])]);
+      if (!window.portfolioFallback) {
+        loaded(0.92);
+        await new Promise(resolve => setTimeout(resolve, 0));
+        if (!window.portfolioFallback) journey = createJourney($('#stage'), { lite, theme: root.dataset.theme || 'dark' });
+      }
+    }
+  } catch (e) { console.warn('3D view is off:', e.message); $('#stage').remove(); }
+}
+clearTimeout(window.startDeadline);
+$('#skip-loading')?.remove();
 const flat = still || !journey;
 root.classList.remove('basic','flat');
 root.classList.add(flat ? 'flat' : 'journey');
@@ -104,6 +111,7 @@ function syncRoom(id, push = false) {
 }
 function prioritize(id) {
   if (id === 'work') journey?.prioritize(0);
+  if (journey && (id === 'about' || id === 'work')) startImages();
   if (id === 'skills') $$('.front img[data-full]').forEach(img => {
     if (img.src.includes('/thumbs/')) { img.loading = 'eager'; showImage(img, img.dataset.full); }
   });
@@ -251,8 +259,11 @@ function openWork(i) {
   status.hidden = !p.status;
   status.textContent = p.status || '';
   art.hidden = !p.artwork;
-  if (p.artwork) art.src = `./projects/${p.artwork}.webp`;
-  else art.removeAttribute('src');
+  if (p.artwork) {
+    art.width = p.screenshot ? 1200 : 512;
+    art.height = p.screenshot ? 630 : 512;
+    art.src = `./projects/${p.artwork}.webp`;
+  }
   wd.dataset.theme = p.theme || 'default';
 
   const link = $('.project-link', wd), button = $('a', link);
@@ -263,6 +274,8 @@ function openWork(i) {
   } else button.removeAttribute('href');
 
   const display = $('.project-display', wd);
+  display.width = 384;
+  display.height = p.id === 'blog' ? 240 : 256;
   showImage(display, projectDisplay(p));
   $('#case-link').href = '/work/' + p.id + '/';
   display.alt = p.screenshot ? `${p.title} homepage screenshot` : `${p.title} project artwork`;
@@ -387,6 +400,7 @@ function updatePage(t) {
   if (changedRoom) {
     root.dataset.at = id;
     if (!journey.flying) syncRoom(id);
+    if (id === 'about') prioritize('about');
     if (id === 'hub-1') prioritize('work');
     if (id === 'hub-2') prioritize('skills');
     outside = sec.classList.contains('outside');
@@ -445,10 +459,8 @@ if (flat) {
   const start = location.hash ? initial : null;
   if (start) { history.scrollRestoration = 'manual'; measure(); lenis.scrollTo(document.getElementById(start).offsetTop + 2, { immediate: true, force: true }); }
   prioritize(initial);
-  journey.prepareRooms();
+  journey.prepareRooms().catch(error => console.warn('Room preparation:', error.message));
   journey.draw(progress(), 0, 0.016, false);
-  requestAnimationFrame(frame);
-  setTimeout(() => journey.freezeShadows(), 4000);
 }
 
 // ---- Opening: the ring closes, then the doors slide apart ----
@@ -469,11 +481,12 @@ else {
   }
   intro.classList.add('open');
   root.classList.add('ready');
+  requestAnimationFrame(frame);
+  setTimeout(() => journey.freezeShadows(), 4000);
   setTimeout(() => intro.remove(), 1200);
 }
 root.classList.add('ready');
 observeImages(flat);
-if (!flat) setTimeout(startImages, 300);
 if (flat) {
   if (location.hash) document.getElementById(initial)?.scrollIntoView();
   const visible = new IntersectionObserver(entries => {

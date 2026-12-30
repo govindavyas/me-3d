@@ -3,13 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Govind Vyas | Full-stack Software Developer</title>
-  <meta name="description" content="Govind Vyas builds full-stack web applications, internal tools, dashboards, Android games and REST APIs with Vue.js, Angular and Node.js.">
+  <!--homeMeta-->
   <meta name="theme-color" content="#070505">
   <link rel="canonical" href="https://govindvyas.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Govind Vyas | Full-stack Software Developer">
-  <meta property="og:description" content="Explore Govind Vyas’s software projects, experience and technology stack in an interactive 3D portfolio.">
   <meta property="og:url" content="https://govindvyas.com/">
   <meta property="og:image" content="https://govindvyas.com/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -26,13 +23,17 @@
   <script>
     // Set the saved theme before the first paint, so the page never flashes the wrong one.
     const html = document.documentElement;
-    html.classList.add('js');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let simpleView = false;
+    try { simpleView = localStorage.getItem('simple') === 'yes'; } catch {}
+    if (!reducedMotion && !simpleView) html.classList.add('js');
     window.openBasic = () => {
       if (html.classList.contains('ready')) return;
+      window.portfolioFallback = true;
       html.classList.remove('js','journey','preparing-deck');
       html.classList.add('basic','flat');
     };
-    window.startDeadline = setTimeout(window.openBasic, 15000);
+    if (html.classList.contains('js')) window.startDeadline = setTimeout(window.openBasic, 15000);
     setTimeout(() => {
       const skip = document.querySelector('#skip-loading');
       if (skip && html.classList.contains('basic') && html.classList.contains('js')) {
@@ -52,18 +53,10 @@
     <div class="shutter left"></div><div class="shutter right"></div>
     <div class="dial">
       <svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="48"/><circle class="fill" cx="50" cy="50" r="48" pathLength="1"/></svg>
-      <img class="mark" src="./logo-small.webp" alt="" width="720" height="720">
+      <img class="mark" src="/src/art/logo-304.webp" srcset="/src/art/logo-240.webp 240w, /src/art/logo-304.webp 304w, /src/art/logo-480.webp 480w, /src/art/logo-608.webp 608w" sizes="(max-width: 530px) 57vw, 302px" fetchpriority="high" alt="" width="304" height="304">
     </div>
   </div>
 
-  <script>
-    // Keep the opening mark visible until the high-density logo has decoded.
-    const mark = document.querySelector('#intro .mark');
-    const detail = new Image();
-    detail.fetchPriority = 'low';
-    detail.src = './logo.webp';
-    detail.decode().then(() => { if (mark.isConnected) mark.src = detail.src; }).catch(() => {});
-  </script>
   <button id="skip-loading" hidden type="button" class="btn">Skip to portfolio</button>
   <canvas id="stage" aria-hidden="true"></canvas>
 
@@ -73,7 +66,7 @@
       <span>Govind Vyas</span>
     </a>
     <a class="simple" href="/career/">Résumé</a>
-    <button id="theme-btn" type="button">
+    <button id="theme-btn" type="button" aria-label="Switch to light theme">
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
     </button>
@@ -91,8 +84,8 @@
     <section id="top" class="scene outside" style="--len:230">
       <div class="pin hero">
         <div class="hero-text">
-          <h1>Govind <span>Vyas</span></h1>
-          <p><span class="sub">Full-stack Software Developer</span></p>
+          <h1>Govind <span>Vyas</span><small>Full-stack software developer in India</small></h1>
+          <p><span class="sub"><!--summary--></span></p>
           <div class="row">
             <a class="btn" href="#contact" data-go="contact">Talk to me</a>
             <a class="btn quiet" href="#about" data-go="about">Enter the castle</a>
@@ -104,9 +97,10 @@
     <section id="about" class="scene room" style="--len:230">
       <div class="pin">
         <div class="sheet">
-          <h2>About me</h2>
+          <h2>What does Govind Vyas build?</h2>
           <!--bio-->
           <a class="btn" href="/career/" id="career-open">Experience and education</a>
+          <a class="about-link" href="/about/">About Govind Vyas</a>
           <img class="flat-only" src="./thumbs/portrait.webp" data-full="./govind/portrait.webp" alt="Illustrated portrait of Govind Vyas" loading="lazy" width="850" height="850">
         </div>
       </div>
@@ -117,7 +111,7 @@
     <section id="work" class="scene room" style="--len:800">
       <div class="pin">
         <div class="gallery-bar">
-          <h2 class="room-title">My work</h2>
+          <h2 class="room-title">Software projects</h2>
           <div class="gallery-nav" role="group" aria-label="Browse projects">
             <button type="button" data-step="-1" aria-label="Previous project">←</button>
             <span class="count" aria-live="polite"></span>
@@ -178,16 +172,18 @@
           <div class="field when" hidden><label for="f-when">Preferred local time (request only)</label><input id="f-when" name="when" type="datetime-local" aria-describedby="e-when"><span role="alert" id="e-when"></span></div>
           <div class="field wide"><label for="f-msg">Tell me a little about it</label><textarea id="f-msg" name="message" rows="4" maxlength="1500" required aria-describedby="e-message"></textarea><p class="err" id="e-message"></p></div>
           <button class="btn" type="submit">Review message</button>
-          <p class="note">Up to 1,500 characters. Choose WhatsApp or email after reviewing. Meeting and call times require confirmation.</p>
+          <p class="note">Up to 1,500 characters. Choose WhatsApp or email after reviewing. Meeting and call times require confirmation. <a href="/privacy/">Contact form privacy policy</a></p>
         </form>
       </div>
     </section>
 
     <footer id="end" class="scene outside" style="--len:130">
+      <!--homeFaq-->
       <div class="end-in">
         <p class="big">The door is open.</p>
-        <div class="row"><a class="btn quiet" href="/work/">Project index</a><a class="btn" href="#contact" data-go="contact">Talk to me</a><button class="btn quiet" id="simple-view">Simple view</button><a class="btn quiet" href="#top" data-go="top">Walk through again</a></div>
-        <p class="note"><span class="sub">Govind Vyas · Full-stack Software Developer · India</span></p>
+        <div class="row"><a class="btn quiet" href="/work/">Software development portfolio</a><a class="btn" href="#contact" data-go="contact">Talk to me</a><button class="btn quiet" id="simple-view">Simple view</button><a class="btn quiet" href="#top" data-go="top">Walk through again</a></div>
+        <p class="note"><span class="sub"><!--summary--></span></p>
+        <!--footerLinks-->
       </div>
     </footer>
   </main>
@@ -212,7 +208,7 @@
         <form id="guide-form"><label class="sr" for="guide-in">Ask the guide</label><input id="guide-in" autocomplete="off" enterkeyhint="send" maxlength="300" placeholder="Your question"><button type="submit">Ask</button><button id="mic" type="button" aria-pressed="false">Speak</button></form>
         <p class="note" id="mic-note" role="status"></p>
         <label class="voice"><input type="checkbox" id="guide-hinglish" checked> Hinglish</label>
-        <p class="note"><label><input type="checkbox" id="guide-ai"> Gemini conversation</label><br>When enabled, recent guide messages are sent to Google to answer follow-up questions.</p>
+        <p class="note"><label><input type="checkbox" id="guide-ai"> Gemini conversation</label><br>When enabled, recent guide messages are sent to Google to answer follow-up questions. <a href="/privacy/">Guide privacy policy</a></p>
       </div>
     </div>
     <button id="blob-btn" aria-label="Rengoku, portfolio guide" type="button" aria-expanded="false" aria-controls="guide-box">
@@ -224,8 +220,8 @@
   <dialog id="work-dialog" aria-labelledby="wd-title">
     <div class="wd-text">
       <div class="project-heading">
-        <img class="project-art" alt="" hidden>
-        <div><p class="project-status" hidden></p><h2 id="wd-title"></h2><p class="kind"></p></div>
+        <img class="project-art" src="./projects/white-panda.webp" alt="" width="1200" height="630" loading="lazy" hidden>
+        <div><p class="project-status" hidden></p><h2 id="wd-title">Project details</h2><p class="kind"></p></div>
       </div>
       <p class="more"></p><p class="role"></p>
       <div class="row project-link" hidden>
@@ -235,9 +231,9 @@
         <a class="btn quiet" id="case-link">Open project page <span aria-hidden="true">→</span></a>
         <a class="btn quiet full-screenshot" target="_blank" rel="noopener" hidden>View 4K screenshot <span aria-hidden="true">↗</span></a>
       </div>
-      <img class="project-display" alt="" hidden>
+      <img class="project-display" src="./thumbs/white-panda-4k.webp" alt="" width="720" height="480" loading="lazy" hidden>
       <div class="project-gallery" hidden></div>
-      <section class="project-features" hidden><h3>Features</h3><ul></ul></section>
+      <section class="project-features" hidden><h3>Project features and workflows</h3><ul></ul></section>
       <section class="project-highlights" hidden><h3>Technical highlights</h3><ul></ul></section>
       <ul class="project-stack tools" aria-label="Project technologies"></ul>
       <button class="btn quiet" type="button" data-close>Close</button>

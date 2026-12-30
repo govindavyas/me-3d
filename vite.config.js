@@ -7,7 +7,7 @@ const documents = {
   configureServer(server) {
     server.middlewares.use((req,res,next) => {
       const path = req.url.split('?')[0];
-      if (!/^\/(work\/|career\/|llms.txt|sitemap.xml)/.test(path)) return next();
+      if (!/^\/(?:work\/|career\/$|about\/$|privacy\/$|terms\/$|llms\.txt$|sitemap\.xml$)/.test(path)) return next();
       const page = pages().get(path);
       if (!page) return next();
       res.setHeader('Content-Type', (path.endsWith('.xml') ? 'application/xml' : path.endsWith('.txt') ? 'text/plain' : 'text/html') + ';charset=utf-8');
@@ -49,8 +49,7 @@ const content = {
   transformIndexHtml: { order: 'pre', handler: (html) => html.replace(/<!--(\w+)-->/g, (m, key) => (SLOTS[key] ? SLOTS[key]() : m)) },
 };
 
-// The opening ring shows real progress. A normal script tag cannot report its download, so the built page fetches
-// the site code itself, sets --load as bytes arrive, then runs it from the browser cache.
+// Stream the interactive entry and, when enabled, the separate 3D scene for the opening ring.
 const progress = {
   name: 'loading-progress',
   transformIndexHtml: {
@@ -59,17 +58,42 @@ const progress = {
       if (!bundle) return html; // dev server: normal script tag
       const tag = html.match(/<script type="module" crossorigin src="\.\/(assets\/[^"]+)"><\/script>/);
       if (!tag) throw new Error('loading-progress: script tag not found');
-      const total = Buffer.byteLength(bundle[tag[1]].code);
-      // The download starts at once. The module script waits for the page and styles, as every module script does.
+      const castle = Object.values(bundle).find(chunk => chunk.type === 'chunk' && chunk.facadeModuleId?.endsWith('/src/journey.js'));
+      if (!castle) throw new Error('loading-progress: castle chunk not found');
+      const collectImports = (file, files) => {
+        const chunk = bundle[file];
+        if (files.has(file) || chunk?.type !== 'chunk') return;
+        files.add(file);
+        for (const imported of chunk.imports) collectImports(imported, files);
+      };
+      const entryFiles = new Set();
+      const castleFiles = new Set();
+      collectImports(tag[1], entryFiles);
+      collectImports(castle.fileName, castleFiles);
+      for (const file of entryFiles) castleFiles.delete(file);
+      const bytes = files => [...files].reduce((size, file) => size + Buffer.byteLength(bundle[file].code), 0);
       return html.replace(tag[0], `<script>
-    window.__code = (async () => {
-      const reader = (await fetch('./${tag[1]}', {priority:'high'})).body.getReader();
-      for (let got = 0, part; !(part = await reader.read()).done;) document.documentElement.style.setProperty('--load', Math.min(1, (got += part.value.length) / ${total}) * 0.8);
-    })().catch(() => {}); // no progress to show: the import below still loads the site
+    (() => {
+      const withCastle = document.documentElement.classList.contains('js');
+      const total = ${bytes(entryFiles)} + (withCastle ? ${bytes(castleFiles)} : 0);
+      let received = 0;
+      const stream = async (url, priority) => {
+        const response = await fetch(url, { priority });
+        if (!response.ok || !response.body) return;
+        const reader = response.body.getReader();
+        for (let part; !(part = await reader.read()).done;) {
+          received += part.value.length;
+          document.documentElement.style.setProperty('--load', Math.min(1, received / total) * 0.8);
+        }
+      };
+      const download = (files, priority) => Promise.all(files.map(file => stream('./' + file, priority).catch(() => {})));
+      window.entryDownload = download(${JSON.stringify([...entryFiles])}, 'auto');
+      if (withCastle) window.castleDownload = download(${JSON.stringify([...castleFiles])}, 'low');
+    })();
   </script>
   <script type="module">
-    await window.__code;
-    if (document.documentElement.classList.contains('js')) import('./${tag[1]}').catch((e) => { console.error(e); window.openBasic(); }); // open the doors on the plain page
+    await window.entryDownload;
+    if (!window.portfolioFallback) import('./${tag[1]}').catch((e) => { console.error(e); window.openBasic(); });
   </script>`);
     },
   },

@@ -7,16 +7,11 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { buildCastle, textTexture, COLORS, ROOMS, THEMES } from './castle.js';
 import { PROJECTS, TOOLS, projectDisplay } from './content.js';
+import { aisleStart, ORDER, workIndex } from './rooms.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-export const ORDER = ['top', 'about', 'hub-1', 'work', 'hub-2', 'skills', 'hub-3', 'tools', 'hub-4', 'contact', 'end'];
-const workStart = ORDER.indexOf('work'), workSteps = PROJECTS.length + 1;
+const workSteps = PROJECTS.length + 1;
 const closeUpEnd = index => (index + 0.2) / workSteps;
-export const aisleStart = workStart + closeUpEnd(PROJECTS.length - 1);
-export function workIndex(t) {
-  if (Math.floor(t) !== workStart) return 0;
-  return Math.min(PROJECTS.length - 1, Math.round((t - workStart) * workSteps));
-}
 
 export function createJourney(canvas, { lite, theme }) {
   let glow = THEMES[theme].bloom;
@@ -271,7 +266,7 @@ export function createJourney(canvas, { lite, theme }) {
   resize();
   return {
     prioritize(i) { upgrades.get(projectDisplay(PROJECTS[i]))?.(); },
-    prepareRooms() {
+    async prepareRooms() {
       if (!composer) return;
       // Upload the canvas lettering before the camera reaches Tools.
       for (const { face } of boards) renderer.initTexture(face.map);
@@ -279,8 +274,9 @@ export function createJourney(canvas, { lite, theme }) {
       // linear color space, otherwise the first doorway needs new programs.
       const target = renderer.getRenderTarget();
       renderer.setRenderTarget(composer.readBuffer);
-      try { renderer.compile(scene, camera); }
-      finally { renderer.setRenderTarget(target); }
+      const compiled = renderer.compileAsync(scene, camera);
+      renderer.setRenderTarget(target);
+      await compiled;
     },
     setTheme(name) { glow = THEMES[name].bloom; world.setTheme(name); },
     draw, resize, fly, pick, pointer,
