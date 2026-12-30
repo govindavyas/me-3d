@@ -6,11 +6,14 @@ const tel = `tel:${CONTACT.phone.replace(/\s/g, '')}`;
 const items = (values) => values.map((value) => `<li>${esc(value)}</li>`).join('');
 
 const profiles = [CONTACT.github, CONTACT.linkedin];
-export const person = { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: NAME, url: `${SITE_URL}/about/#govind` };
+export const jobTitle = 'Full-stack software developer';
+export const person = { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: NAME, url: `${SITE_URL}/about/#govind`, jobTitle, sameAs: profiles };
 const organization = {
   '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: NAME, url: `${SITE_URL}/`,
   description: BIO, email: CONTACT.email, logo: `${SITE_URL}/logo-small.webp`, sameAs: profiles,
   address: { '@type': 'PostalAddress', addressCountry: 'IN' },
+  telephone: CONTACT.phone.replace(/\s/g, ''),
+  contactPoint: { '@type': 'ContactPoint', telephone: CONTACT.phone.replace(/\s/g, ''), email: CONTACT.email },
 };
 
 export const schemaScript = (nodes) => `<script type="application/ld+json">${JSON.stringify({
@@ -19,8 +22,12 @@ export const schemaScript = (nodes) => `<script type="application/ld+json">${JSO
 
 export const footerLinks = () => '<nav class="footer-links" aria-label="Site information"><a href="/about/">About Govind Vyas</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms</a></nav>';
 
-export const faq = (questions, level = 3) => questions.map(([question, answer, more = '']) =>
-  `<h${level}>${esc(question)}</h${level}><p>${esc(answer)}</p>${more}`).join('');
+export const faq = (questions) => questions.map(([question, answer, more = '']) =>
+  `<h3>${esc(question)}</h3><p>${esc(answer)}</p>${more}`).join('') + schemaScript([{
+    '@type': 'FAQPage', mainEntity: questions.map(([name, answer, more = '']) => ({
+      '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text: more ? `<p>${esc(answer)}</p>${more}` : answer },
+    })),
+  }]);
 
 export const careerSections = (level) => `
     <section${level === 2 ? ' id="experience"' : ''}><h${level}>Professional experience</h${level}>
@@ -33,6 +40,12 @@ export const careerSections = (level) => `
     <section${level === 2 ? ' id="achievements"' : ''}><h${level}>Recognition</h${level}><ul>${items(AWARDS)}</ul></section>`;
 
 export const SLOTS = {
+  googleTagManager: () => `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MKB7VNXF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>`,
   homeMeta: () => `<title>${esc(SITE_TITLE)}</title>
   <meta name="description" content="${esc(SITE_DESCRIPTION)}">
   <meta property="og:title" content="${esc(SITE_TITLE)}">
@@ -44,7 +57,7 @@ export const SLOTS = {
   career: () => careerSections(3),
   homeFaq: () => `<section class="home-faq sheet" aria-labelledby="home-faq-title"><h2 id="home-faq-title">Questions about working with a full-stack software developer in India</h2>${faq([
     ['What can Govind Vyas build for a business team?', 'Govind Vyas builds web applications for business teams, including internal tools, admin dashboards, content management interfaces and REST APIs. The portfolio includes a vendor payment dashboard for Nebula Films LLP and a public website and admin panel that lets White Panda Creations staff update studio content.', '<p><a href="/work/moneytrack/">MoneyTrack vendor payment dashboard</a> · <a href="/work/white-panda/">White Panda Creations website and admin panel</a></p>'],
-    ['How do I discuss a software project with Govind Vyas?', 'You can discuss a software project with Govind Vyas by describing the workflow, application or API you need and sharing it by email or WhatsApp. The contact form prepares a draft you can review before sending. You can also use the form to request a call or meeting.', '<p><a href="#contact" data-go="contact">Open the project contact form</a></p>'],
+    ['How do I discuss a software project with Govind Vyas?', 'You can discuss a software project with Govind Vyas by describing the workflow, application or API you need and sharing it by email or WhatsApp. The contact form prepares a draft you can review before sending. You can also use the form to request a call or meeting.', '<ol><li><a href="#contact" data-go="contact">Open the project contact form</a>.</li><li>Describe your project or request a call.</li><li>Review the draft and send it by email or WhatsApp.</li></ol>'],
     ['Which technologies does Govind Vyas use for web applications?', 'Govind Vyas uses Vue.js and Angular for frontends, Node.js and Express.js for backend applications, and MySQL and PostgreSQL for data. The portfolio shows how those technologies fit together in different systems, including a Vue 3 point-of-sale migration and AngularJS work on an operations tool.', '<p><a href="/work/ksa-pos/">FirstCry’s Vue 3 point-of-sale migration</a> · <a href="https://vuejs.org/guide/introduction">Official Vue.js guide</a></p>'],
   ])}</section>`,
   footerLinks,

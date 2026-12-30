@@ -5,12 +5,12 @@ export const CASE_STUDIES = {
     title: 'Film Studio Website and Admin Panel | White Panda',
     description: 'Explore the film studio website and admin panel for White Panda Creations in Pune. See how studio staff update films, pages and SEO.',
     overview: 'The White Panda Creations film studio website serves audiences browsing the Pune studio’s Marathi films. The admin panel serves the staff who maintain the catalogue and company pages. Govind Vyas developed both at Nebula Films LLP between September 2025 and July 2026.',
-    heading: 'A film studio website and admin panel for White Panda',
+    heading: 'How the film catalogue is maintained',
     details: 'The public website groups film pages, press coverage and company information under the studio’s own brand. Behind the website, a central admin panel gives staff a place to manage movies, media assets, branding, pages and SEO. This divides public browsing from the day-to-day work of keeping the site current.',
     features: 'Film catalogue and studio pages',
     questions: [
       ['What can audiences find on White Panda Creations?', 'The White Panda Creations website features the Marathi films Amar Prem Katha and Salbardi, with individual film pages in its catalogue. Visitors can also find studio news, press coverage and film resources, as well as information about the studio’s company, team, partners, careers and contact channels.'],
-      ['How do studio staff update White Panda’s website?', 'The White Panda Creations admin panel lets studio staff update movies, media, branding, site pages and SEO in one place. Govind Vyas built the content controls for non-technical users so the team could maintain the film catalogue and studio information without editing the website’s code.'],
+      ['How do studio staff update White Panda’s website?', 'The White Panda Creations admin panel lets studio staff update movies, media, branding, site pages and SEO in one place. Govind Vyas built the content controls for non-technical users so the team could maintain the film catalogue and studio information without editing the website’s code.', '<ol><li>Open the central admin panel.</li><li>Choose the film, media, branding or page to update.</li><li>Edit the content and its SEO details in the panel.</li></ol>'],
       ['Which parts of White Panda Creations did Govind build?', 'Govind Vyas developed the public White Panda Creations website and its content administration tools at Nebula Films LLP. The project covered both the pages an audience can browse and the controls studio staff use to manage that content. The development stack included Vue.js, Node.js, Express.js and MySQL.'],
     ],
     related: ['blog', 'moneytrack'],
@@ -18,9 +18,9 @@ export const CASE_STUDIES = {
   moneytrack: {
     topic: 'Vendor payment dashboard',
     title: 'Vendor Payment Dashboard | MoneyTrack (CT Manager)',
-    description: 'See the vendor payment dashboard built for Nebula Films LLP. Explore how MoneyTrack tracks expenses and shows what each vendor is still owed.',
+    description: 'Explore how MoneyTrack tracks expenses and shows what Nebula Films LLP has paid and what it still owes.',
     overview: 'MoneyTrack (CT Manager) is a vendor payment dashboard and internal transaction platform for Nebula Films LLP. Govind Vyas worked on it between September 2025 and July 2026. The tool covers expenses, investments, vendors and payments, and gives staff a view of outstanding balances.',
-    heading: 'A vendor payment dashboard for studio operations',
+    heading: 'How studio staff review payments',
     details: 'The dashboard presents the payment position vendor by vendor. A member of the studio team can see the payable amount, the amount already paid and the outstanding balance together. Expenses and investments sit in the wider transaction platform, while the dashboard focuses on what has been paid and what remains due.',
     questions: [
       ['What does MoneyTrack track for each vendor?', 'MoneyTrack shows each vendor’s payables, paid amounts and outstanding balances. Payables show the amount owed, paid amounts show what has already been paid, and outstanding balances show what remains due. This view covers the vendor side of a system that also tracks the studio’s investments and expenses.'],
@@ -34,7 +34,7 @@ export const CASE_STUDIES = {
     title: 'Saudi Arabia Point-of-Sale Migration | FirstCry',
     description: 'See the Saudi Arabia point-of-sale migration at FirstCry. Learn where Vue 3, Node.js and MySQL fit in the KSA-POS System.',
     overview: 'FirstCry’s Saudi Arabia point-of-sale migration is the project behind the KSA-POS System case study. Between March and August 2025, Govind Vyas contributed to the retail interface in Vue 3 and to the Node.js and MySQL backend that supports the point-of-sale application.',
-    heading: 'What the Saudi Arabia point-of-sale migration covered',
+    heading: 'Scope of the Saudi Arabia point-of-sale migration',
     details: 'The migration involved both the retail screen and the application behind it. The Vue 3 interface is the part people interact with at the point of sale. The Node.js and Express.js backend and the MySQL database are the application and data layers named in this case study.',
     questions: [
       ['Which parts of KSA-POS did Govind work on?', 'Govind Vyas contributed to the KSA-POS System’s Vue 3 point-of-sale interface and its Node.js and MySQL backend at FirstCry. The assignment combined frontend migration work and backend development, so his role covered both the screen used at the point of sale and the application layers behind it.'],
@@ -76,7 +76,7 @@ export const CASE_STUDIES = {
     title: 'Distributor Operations Platform | FirstCry B2D',
     description: 'Explore the distributor operations platform at FirstCry. See Govind Vyas’s role and the Vue.js, Node.js and MySQL stack behind B2D.',
     overview: 'FirstCry’s Business to Distributor System, or B2D, is a distributor operations platform with a distributed architecture. Govind Vyas contributed to application development from April to August 2024. The project used Vue.js, Node.js, Express.js and MySQL to support business-to-distributor workflows.',
-    heading: 'How the distributor operations platform was built',
+    heading: 'Architecture of the distributor operations platform',
     details: 'The B2D project paired a Vue.js application interface with Node.js, Express.js and MySQL. Its distributed architecture supported workflows between the business and its distributors. The portfolio records this as development work on the distributed application, one of several production projects Govind Vyas contributed to at FirstCry. The April to August 2024 assignment came before his work on Escort and AFFIRMA, which serve different operations teams.',
     questions: [
       ['What was Govind’s role on FirstCry’s B2D project?', 'Govind Vyas contributed to distributed application development for FirstCry’s Business to Distributor System from April to August 2024. The B2D assignment involved an application for business-to-distributor workflows. Vue.js, Node.js, Express.js and MySQL were the technologies used across its interface, backend and database.'],
@@ -88,7 +88,7 @@ export const CASE_STUDIES = {
   champul: {
     topic: 'Multiplayer Indian board game for Android',
     title: 'Multiplayer Indian Board Game for Android | CHAMPUL',
-    description: 'Play a multiplayer Indian board game for Android. See how CHAMPUL uses cowrie shells, a 5×5 board and online rooms for two to four players.',
+    description: 'See how CHAMPUL brings cowrie shells, a 5×5 grid and online rooms to Android for two to four players.',
     overview: 'CHAMPUL is a multiplayer Indian board game for Android, independently developed and published by Govind Vyas through ChronoIT. It brings a traditional game played with pawns and cowrie shells to online play for two to four players. The game is available on Google Play.',
     heading: 'A multiplayer Indian board game for Android players',
     details: 'CHAMPUL combines a traditional board layout with online matchmaking and private rooms. Flutter and Dart provide the Android interface. A Node.js backend manages rules, turns, rooms and sessions, while Socket.IO synchronizes the game and PostgreSQL stores profiles, history and inventory.',
@@ -103,7 +103,7 @@ export const CASE_STUDIES = {
   bizverse: {
     topic: 'Business simulation game for Android',
     title: 'Business Simulation Game for Android | BIZVERSE',
-    description: 'Explore BIZVERSE, a business simulation game for Android with companies, warehouses and virtual markets. See the game on Google Play.',
+    description: 'Explore how BIZVERSE simulates companies, warehouses and virtual markets. See the Android release on Google Play.',
     overview: 'BIZVERSE is a business simulation game for Android, independently developed and published by Govind Vyas through ChronoIT. Players start with limited resources and expand their virtual businesses through operations, acquisitions and investing. The game is available on Google Play.',
     heading: 'A business simulation game for Android players',
     details: 'BIZVERSE connects a virtual economy with business formation, expansion, warehouses and inventory. The application uses Vue.js and runs on Android through Capacitor. Google Play Games services support the game experience, and the app also integrates Google AdMob.',
@@ -119,8 +119,8 @@ export const CASE_STUDIES = {
     topic: 'React blog content management system',
     title: 'React Blog Content Management System | Govind Vyas',
     description: 'Explore a React blog content management system built as an academic project. See how its editing interface connects to a Node.js and MySQL backend.',
-    overview: 'Govind Vyas built a React blog content management system as an academic project from January to March 2024. The project is centred on an editing interface for managing blog content, with Node.js, Express.js and MySQL making up the backend stack.',
-    heading: 'Layers of the React blog content management system',
+    overview: 'A React blog content management system gives editors a place to manage posts in a React interface. Govind Vyas developed this academic project from January to March 2024. The project is centred on an editing interface for managing blog content, with Node.js, Express.js and MySQL making up the backend stack.',
+    heading: 'How the editor connects to the backend',
     details: 'The project illustrates a full-stack split for a small editorial application. React handles the editing interface, Node.js and Express.js provide the application backend, and MySQL is the database. The editing interface gives users a single place to work with blog content, the main purpose of the project.',
     questions: [
       ['What did the Blog Management System involve?', 'Govind Vyas’s Blog Management System was a full-stack academic project for managing blog content through a straightforward editing interface. The project used React.js for the interface, Node.js and Express.js for the backend, and MySQL for data. It ran from January through March 2024.'],

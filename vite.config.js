@@ -30,7 +30,11 @@ const documents = {
           }
         });
       }
-      if (!unused.has(fileName)) this.emitFile({type:'asset',fileName,source:readFileSync('public/' + fileName)});
+      if (unused.has(fileName)) continue;
+      const source = fileName === '404.html'
+        ? readFileSync('public/404.html', 'utf8').replace('<!--googleTagManager-->', SLOTS.googleTagManager())
+        : readFileSync('public/' + fileName);
+      this.emitFile({type:'asset',fileName,source});
     }
     for (const [path, source] of pages()) {
       const fileName = path.slice(1) + (path.endsWith('/') ? 'index.html' : '');

@@ -437,14 +437,16 @@ function updatePage(t) {
 
 let last = performance.now(), lastT = -1;
 function frame(now) {
-  if (document.hidden) { requestAnimationFrame(frame); return; }
-  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  requestAnimationFrame(frame);
+  if (document.hidden) return;
   lenis?.raf(now);
   const t = progress();
+  // Keep mobile scrolling responsive while reducing idle animation work on the opening screen.
+  if (lite && t < 1 && t === lastT && !journey.flying && now - last < 32) return;
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (t !== lastT) { updatePage(t); lastT = t; }
   journey.draw(t, now / 1000, dt, false);
   if (!(root.dataset.at === 'contact' && innerWidth <= 760)) avatar.draw(now / 1000);
-  requestAnimationFrame(frame);
 }
 
 let resizing;

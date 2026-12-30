@@ -13,7 +13,7 @@ Run `npm test` for a production build, guide and geometry checks, generated page
 - Update projects, experience, services and contact channels in `src/content.js`. Full case-study copy is in `src/case-studies.js`, and the shared templates in `src/pages.js` and `src/render.js` generate the metadata, breadcrumbs, footer links, sitemap and `llms.txt`. Set the route’s `lastmod` when its visible content changes. The shared revision date records the December 2026 rewrite. Use a verified publication date before marking a project page up as an Article.
 - Keep full-resolution artwork in `public/projects` and poses in `public/govind`. Run `npm run thumbnails` after changing them or `public/og.jpg`. The process generates WebP previews and the legacy PNG share image. Use unique filenames across both image folders.
 - The contact form constructs a local draft. WhatsApp and email open only when the visitor selects the relevant link. No booking, transmission or delivery is confirmed by this website.
-- The optional portfolio:action browser events contain only action names and known identifiers. No analytics service is connected.
+- The site loads Google Tag Manager container `GTM-MKB7VNXF`. The optional `portfolio:action` browser events contain only action names and known identifiers. GA4 collection depends on the tags published in the container.
 
 ## Release
 
