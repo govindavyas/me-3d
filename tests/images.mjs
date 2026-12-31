@@ -3,6 +3,11 @@ import puppeteer from 'puppeteer-core';
 const browser=await puppeteer.launch({executablePath:process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']});
 const base=process.argv[2];
 try {
+  const ordered = await browser.newPage();
+  const firstUpgrade = ordered.waitForRequest(request => /\/(?:govind\/portrait|projects\/[^/]+)\.webp$/.test(new URL(request.url()).pathname));
+  await ordered.goto(base, {waitUntil:'domcontentloaded'});
+  assert.equal(new URL((await firstUpgrade).url()).pathname, '/govind/portrait.webp');
+  await ordered.close();
   for (const fail of [true,false]) {
     const context=await browser.createBrowserContext();
     const page=await context.newPage();

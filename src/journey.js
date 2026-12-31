@@ -40,7 +40,7 @@ export function createJourney(canvas, { lite, theme }) {
   const woodMat = new THREE.MeshLambertMaterial({ color: '#3a1a10', emissive: '#3a1a10', emissiveIntensity: 0.5 });
 
   const upgrades = new Map();
-  const image = (path) => {
+  const image = (path, previewPriority) => {
     const texture = new THREE.Texture();
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = 8;
@@ -50,7 +50,7 @@ export function createJourney(canvas, { lite, theme }) {
       texture.image = img;
       texture.needsUpdate = true;
       renderer.initTexture(texture);
-    }, location.hash === '#work' && path === projectDisplay(PROJECTS[0])));
+    }, location.hash === '#work' && path === projectDisplay(PROJECTS[0]), previewPriority));
     return texture;
   };
 
@@ -60,7 +60,7 @@ export function createJourney(canvas, { lite, theme }) {
   portrait.add(new THREE.Mesh(new THREE.BoxGeometry(4.56, 4.56, 0.16), woodMat));
   const backing = new THREE.Mesh(new THREE.PlaneGeometry(portraitSide, portraitSide), new THREE.MeshBasicMaterial({ color: COLORS.vermilion }));
   backing.position.z = 0.09;
-  const portraitImage = new THREE.Mesh(new THREE.PlaneGeometry(4.45, 4.45), new THREE.MeshBasicMaterial({ map: image('./govind/portrait.webp'), transparent: true }));
+  const portraitImage = new THREE.Mesh(new THREE.PlaneGeometry(4.45, 4.45), new THREE.MeshBasicMaterial({ map: image('./govind/portrait.webp', 'high'), transparent: true }));
   portraitImage.position.set(0, 0.125, 0.22);
   portrait.add(backing, portraitImage);
   portrait.position.set(0, 2.85, -8.4);

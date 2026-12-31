@@ -20,7 +20,7 @@ export const schemaScript = (nodes) => `<script type="application/ld+json">${JSO
   '@context': 'https://schema.org', '@graph': nodes,
 }).replaceAll('<', '\\u003c')}</script>`;
 
-export const footerLinks = () => '<nav class="footer-links" aria-label="Site information"><a href="/about/">About Govind Vyas</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms</a></nav>';
+export const footerLinks = () => '<nav class="footer-links" aria-label="Site information"><a href="/about/">About Govind Vyas</a><a href="/work/">Software projects</a><a href="/career/">Developer résumé</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms</a></nav>';
 
 export const faq = (questions) => questions.map(([question, answer, more = '']) =>
   `<h3>${esc(question)}</h3><p>${esc(answer)}</p>${more}`).join('') + schemaScript([{
@@ -40,6 +40,7 @@ export const careerSections = (level) => `
     <section${level === 2 ? ' id="achievements"' : ''}><h${level}>Recognition</h${level}><ul>${items(AWARDS)}</ul></section>`;
 
 export const SLOTS = {
+  favicon: () => '<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48 96x96">',
   googleTagManager: () => `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MKB7VNXF"></script>
   <script>
     window.dataLayer = window.dataLayer || [];

@@ -31,14 +31,14 @@ export function startImages() {
   drain();
 }
 
-export function progressive(path, apply, urgent = false) {
+export function progressive(path, apply, urgent = false, previewPriority = 'low') {
   let complete = false;
   const upgrade = img => { complete = true; apply(img); };
   const loadNow = () => {
     queue.delete(path);
     decoded(path, 'high').then(upgrade).catch(() => {});
   };
-  decoded(preview(path), 'auto').then(img => {
+  decoded(preview(path), previewPriority).then(img => {
     if (!complete) apply(img);
   }).catch(loadNow);
   if (urgent) loadNow();

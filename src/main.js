@@ -111,7 +111,6 @@ function syncRoom(id, push = false) {
 }
 function prioritize(id) {
   if (id === 'work') journey?.prioritize(0);
-  if (journey && (id === 'about' || id === 'work')) startImages();
   if (id === 'skills') $$('.front img[data-full]').forEach(img => {
     if (img.src.includes('/thumbs/')) { img.loading = 'eager'; showImage(img, img.dataset.full); }
   });
@@ -400,8 +399,6 @@ function updatePage(t) {
   if (changedRoom) {
     root.dataset.at = id;
     if (!journey.flying) syncRoom(id);
-    if (id === 'about') prioritize('about');
-    if (id === 'hub-1') prioritize('work');
     if (id === 'hub-2') prioritize('skills');
     outside = sec.classList.contains('outside');
     if (sec.dataset.next) {
@@ -488,6 +485,9 @@ else {
   setTimeout(() => intro.remove(), 1200);
 }
 root.classList.add('ready');
+// Start the background upgrades as soon as the castle opens. The portrait is
+// queued first, followed by the gallery images in walking order.
+if (journey) startImages();
 observeImages(flat);
 if (flat) {
   if (location.hash) document.getElementById(initial)?.scrollIntoView();

@@ -57,7 +57,7 @@ function template(path, { title, heading, description, body, art, type = 'WebPag
   <meta property="og:image" content="${SITE_URL + (art || '/og.jpg')}"><meta property="og:image:alt" content="${esc(breadcrumb)}">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
-  <link rel="icon" href="/icon.png">${schemaScript(graph)}
+  ${SLOTS.favicon()}${schemaScript(graph)}
   <style>
   *{box-sizing:border-box}body{margin:auto;max-width:850px;padding:0 6vw 4rem;background:#17100c;color:#fff6e9;font:18px/1.55 system-ui;overflow-wrap:anywhere}
   .site-nav{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.2rem;padding:22px 0;border-bottom:1px solid #815137}

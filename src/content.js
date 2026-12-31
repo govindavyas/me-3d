@@ -8,7 +8,7 @@ export const CONTACT = {
 
 export const SITE_URL = 'https://govindvyas.com';
 export const NAME = 'Govind Vyas';
-export const SITE_TITLE = 'Full-stack Software Developer in India | Govind Vyas';
+export const SITE_TITLE = 'Govind Vyas | Full-stack Software Developer in India';
 export const SITE_DESCRIPTION = 'Meet Govind Vyas, a full-stack software developer in India. Explore his web apps, internal tools, dashboards, REST APIs and published Android games.';
 export const BIO = 'Govind Vyas is a full-stack software developer in India. He builds web applications, internal tools, dashboards and REST APIs for business teams with Vue.js, Angular and Node.js, and develops Android games for players.';
 export const EXPERIENCE = [
